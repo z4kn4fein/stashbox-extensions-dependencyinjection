@@ -25,7 +25,7 @@ public class KeyedSpecificationTests : KeyedDependencyInjectionSpecificationTest
         "ResolveKeyedServicesSingletonInstanceWithAnyKey"
 #endif
 #if NET9_0
-        // The specification changed between .NET 9 and .NET 10, this test is passing in the .NET 10 spec version.
+        // The specification changed between .NET 9 and .NET 10, these tests are passing in the .NET 10 spec version.
         "ResolveKeyedServicesAnyKeyWithAnyKeyRegistration",
         "ResolveKeyedServicesSingletonInstanceWithAnyKey"
 #endif
