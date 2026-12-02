@@ -155,7 +155,13 @@ public static partial class StashboxServiceCollectionExtensions
         container.Configure(config => config
 #if HAS_KEYED
             .WithUniversalName(KeyedService.AnyKey)
-            .WithAdditionalDependencyAttribute<FromKeyedServicesAttribute>()
+            .WithAdditionalDependencyAttribute<FromKeyedServicesAttribute>(a => a.Key,
+#if NET10_0_OR_GREATER
+                a => a.LookupMode == ServiceKeyLookupMode.InheritKey
+#else
+                null
+#endif
+                )
             .WithAdditionalDependencyNameAttribute<ServiceKeyAttribute>()
             .WithNamedDependencyResolutionForUnNamedRequests(false, false)
             .WithForceThrowWhenNamedDependencyIsNotResolvable()

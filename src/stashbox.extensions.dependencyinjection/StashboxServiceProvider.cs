@@ -8,7 +8,7 @@ namespace Stashbox.Extensions.DependencyInjection;
 /// <summary>
 /// An <see cref="IServiceProvider"/> implementation that uses Stashbox to produce services.
 /// </summary>
-public class StashboxServiceProvider : IServiceProvider, ISupportRequiredService, IServiceScopeFactory, IServiceScope,
+public sealed class StashboxServiceProvider : IServiceProvider, ISupportRequiredService, IServiceScopeFactory, IServiceScope,
 #if HAS_IS_SERVICE
     IServiceProviderIsService,
 #endif
@@ -73,8 +73,14 @@ public class StashboxServiceProvider : IServiceProvider, ISupportRequiredService
     }
 
     /// <inheritdoc />
-    public object GetRequiredKeyedService(Type serviceType, object? serviceKey) =>
-        this.DependencyResolver.Resolve(serviceType, serviceKey);
+    public object GetRequiredKeyedService(Type serviceType, object? serviceKey)
+    {
+        if (serviceKey == KeyedService.AnyKey && (!serviceType.IsGenericType || serviceType.GetGenericTypeDefinition() != typeof(IEnumerable<>)))
+            throw new InvalidOperationException(
+                "KeyedService.AnyKey cannot be used to resolve a single service.");
+        
+        return this.DependencyResolver.Resolve(serviceType, serviceKey);
+    }
 
     /// <inheritdoc />
     public bool IsKeyedService(Type serviceType, object? serviceKey) =>

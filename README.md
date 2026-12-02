@@ -1,7 +1,5 @@
 # stashbox-extensions-dependencyinjection
-[![Appveyor build status](https://img.shields.io/appveyor/ci/pcsajtai/stashbox-extensions-dependencyinjection/master.svg?logo=appveyor&logoColor=white)](https://ci.appveyor.com/project/pcsajtai/stashbox-extensions-dependencyinjection/branch/master) 
-[![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/z4kn4fein/stashbox-extensions-dependencyinjection/linux-macOS-CI.yml?logo=GitHub&branch=master)](https://github.com/z4kn4fein/stashbox-extensions-dependencyinjection/actions/workflows/linux-macOS-CI.yml) 
-[![Tests](https://img.shields.io/appveyor/tests/pcsajtai/stashbox-extensions-dependencyinjection/master.svg)](https://ci.appveyor.com/project/pcsajtai/stashbox-extensions-dependencyinjection/build/tests) 
+[![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/z4kn4fein/stashbox-extensions-dependencyinjection/ci.yml?logo=GitHub&branch=master)](https://github.com/z4kn4fein/stashbox-extensions-dependencyinjection/actions/workflows/ci.yml) 
 [![Sourcelink](https://img.shields.io/badge/sourcelink-enabled-brightgreen.svg)](https://github.com/dotnet/sourcelink)
 
 This repository contains [Stashbox](https://github.com/z4kn4fein/stashbox) integrations for [ASP.NET Core](#aspnet-core), [.NET Generic Host](#net-generic-host) and simple [ServiceCollection](#servicecollection-based-applications) based applications.
@@ -16,7 +14,7 @@ This repository contains [Stashbox](https://github.com/z4kn4fein/stashbox) integ
 
 ### Options turned on by default:
 - Automatic tracking and disposal of `IDisposable` and `IAsyncDisposable` services.
-- Lifetime validation for `Developement` environments, but can be extended to all environment types.
+- Lifetime validation for `Development` environments, but can be extended to all environment types.
 
 ### Table of Contents
 * [ASP.NET Core](#aspnet-core)

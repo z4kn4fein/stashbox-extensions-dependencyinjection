@@ -29,7 +29,7 @@ public class ServiceCollectionTests
     public void Transient_Configuration_Action_Generic()
     {
         var services = new ServiceCollection();
-        services.AddTransient<IService, Service1>(c=> c.WithName("s1"));
+        services.AddTransient<IService, Service1>(c => c.WithName("s1"));
         services.AddTransient<IService, Service2>(c => c.WithName("s2"));
 
         var serviceProvider = services.UseStashbox();
@@ -63,7 +63,7 @@ public class ServiceCollectionTests
     public void Scoped_Configuration_Action_Generic()
     {
         var services = new ServiceCollection();
-        services.AddScoped<IService, Service1>(c=> c.WithName("s1"));
+        services.AddScoped<IService, Service1>(c => c.WithName("s1"));
         services.AddScoped<IService, Service2>(c => c.WithName("s2"));
 
         var serviceProvider = services.UseStashbox();
@@ -105,7 +105,7 @@ public class ServiceCollectionTests
     public void Singleton_Configuration_Action_Generic()
     {
         var services = new ServiceCollection();
-        services.AddSingleton<IService, Service1>(c=> c.WithName("s1"));
+        services.AddSingleton<IService, Service1>(c => c.WithName("s1"));
         services.AddSingleton<IService, Service2>(c => c.WithName("s2"));
 
         var serviceProvider = services.UseStashbox();
@@ -228,7 +228,8 @@ public class ServiceCollectionTests
         // Arrange
         var collection = new ServiceCollection();
         collection.AddScoped<IService, Service1>();
-        collection.Add(new ServiceDescriptor(typeof(ServiceProviderAware), typeof(ServiceProviderAware), ServiceLifetime.Scoped));
+        collection.Add(new ServiceDescriptor(typeof(ServiceProviderAware), typeof(ServiceProviderAware),
+            ServiceLifetime.Scoped));
         var provider = collection.UseStashbox();
         var sameProvider = provider.GetRequiredService<IServiceProvider>();
         var sameProvider2 = provider.GetRequiredService<IServiceProvider>();
@@ -248,13 +249,21 @@ public class ServiceCollectionTests
 
     interface IService;
 
-    class ServiceBase { }
+    class ServiceBase
+    {
+    }
 
-    class Service1 : IService { }
+    class Service1 : IService
+    {
+    }
 
-    class Service2 : IService { }
+    class Service2 : IService
+    {
+    }
 
-    class Service3 : ServiceBase, IService { }
+    class Service3 : ServiceBase, IService
+    {
+    }
 
     class ServiceDecorator : IService
     {
