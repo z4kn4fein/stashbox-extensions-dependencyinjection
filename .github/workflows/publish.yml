@@ -28,11 +28,11 @@ jobs:
         run: dotnet build stashbox.extensions.dependencyinjection.sln -c Release /p:ContinuousIntegrationBuild=true /p:Version=${{ env.VERSION }} /p:PackageVersion=${{ env.VERSION }} /p:AssemblyVersion=${{ env.VERSION }} /p:FileVersion=${{ env.VERSION }}
       - name: Pack
         run: |
-          dotnet pack src/stashbox.extensions.dependencyinjection/stashbox.extensions.dependencyinjection.csproj -c Release --no-build /p:Version=${{ env.VERSION }} /p:PackageVersion=${{ env.VERSION }} /p:AssemblyVersion=${{ env.VERSION }} /p:FileVersion=${{ env.VERSION }} /p:PackageOutputPath=../artifacts
-          dotnet pack src/stashbox.aspnetcore.hosting/stashbox.aspnetcore.hosting.csproj -c Release --no-build /p:Version=${{ env.VERSION }} /p:PackageVersion=${{ env.VERSION }} /p:AssemblyVersion=${{ env.VERSION }} /p:FileVersion=${{ env.VERSION }} /p:PackageOutputPath=../artifacts
-          dotnet pack src/stashbox.extensions.hosting/stashbox.extensions.hosting.csproj -c Release --no-build /p:Version=${{ env.VERSION }} /p:PackageVersion=${{ env.VERSION }} /p:AssemblyVersion=${{ env.VERSION }} /p:FileVersion=${{ env.VERSION }} /p:PackageOutputPath=../artifacts
-          dotnet pack src/stashbox.aspnetcore.multitenant/stashbox.aspnetcore.multitenant.csproj -c Release --no-build /p:Version=${{ env.VERSION }} /p:PackageVersion=${{ env.VERSION }} /p:AssemblyVersion=${{ env.VERSION }} /p:FileVersion=${{ env.VERSION }} /p:PackageOutputPath=../artifacts
-          dotnet pack src/stashbox.aspnetcore.testing/stashbox.aspnetcore.testing.csproj -c Release --no-build /p:Version=${{ env.VERSION }} /p:PackageVersion=${{ env.VERSION }} /p:AssemblyVersion=${{ env.VERSION }} /p:FileVersion=${{ env.VERSION }} /p:PackageOutputPath=../artifacts
+          dotnet pack src/stashbox.extensions.dependencyinjection/stashbox.extensions.dependencyinjection.csproj -c Release --no-build /p:Version=${{ env.VERSION }} /p:PackageVersion=${{ env.VERSION }} /p:AssemblyVersion=${{ env.VERSION }} /p:FileVersion=${{ env.VERSION }} /p:PackageOutputPath=../../artifacts
+          dotnet pack src/stashbox.aspnetcore.hosting/stashbox.aspnetcore.hosting.csproj -c Release --no-build /p:Version=${{ env.VERSION }} /p:PackageVersion=${{ env.VERSION }} /p:AssemblyVersion=${{ env.VERSION }} /p:FileVersion=${{ env.VERSION }} /p:PackageOutputPath=../../artifacts
+          dotnet pack src/stashbox.extensions.hosting/stashbox.extensions.hosting.csproj -c Release --no-build /p:Version=${{ env.VERSION }} /p:PackageVersion=${{ env.VERSION }} /p:AssemblyVersion=${{ env.VERSION }} /p:FileVersion=${{ env.VERSION }} /p:PackageOutputPath=../../artifacts
+          dotnet pack src/stashbox.aspnetcore.multitenant/stashbox.aspnetcore.multitenant.csproj -c Release --no-build /p:Version=${{ env.VERSION }} /p:PackageVersion=${{ env.VERSION }} /p:AssemblyVersion=${{ env.VERSION }} /p:FileVersion=${{ env.VERSION }} /p:PackageOutputPath=../../artifacts
+          dotnet pack src/stashbox.aspnetcore.testing/stashbox.aspnetcore.testing.csproj -c Release --no-build /p:Version=${{ env.VERSION }} /p:PackageVersion=${{ env.VERSION }} /p:AssemblyVersion=${{ env.VERSION }} /p:FileVersion=${{ env.VERSION }} /p:PackageOutputPath=../../artifacts
       - name: Upload artifacts
         uses: actions/upload-artifact@v7
         with:
