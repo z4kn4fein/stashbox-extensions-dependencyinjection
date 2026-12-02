@@ -38,7 +38,7 @@ jobs:
         run: dotnet restore
       - name: Test
         run: |
-          - dotnet test test\stashbox.extensions.dependencyinjection.specificationtests\stashbox.extensions.dependencyinjection.specificationtests.csproj -f ${{ matrix.framework }} -c Release --no-restore
-          - dotnet test test\stashbox.extensions.dependencyinjection.tests\stashbox.extensions.dependencyinjection.tests.csproj -f ${{ matrix.framework }} -c Release --no-restore
-          - dotnet test test\stashbox.aspnetcore.multitenant.tests\stashbox.aspnetcore.multitenant.tests.csproj -f ${{ matrix.framework }} -c Release --no-restore
-          - dotnet test test\stashbox.aspnetcore.testing.tests\stashbox.aspnetcore.testing.tests.csproj -f ${{ matrix.framework }} -c Release --no-restore
+          dotnet test test/stashbox.extensions.dependencyinjection.specificationtests/stashbox.extensions.dependencyinjection.specificationtests.csproj -f ${{ matrix.framework }} -c Release --no-restore
+          dotnet test test/stashbox.extensions.dependencyinjection.tests/stashbox.extensions.dependencyinjection.tests.csproj -f ${{ matrix.framework }} -c Release --no-restore
+          dotnet test test/stashbox.aspnetcore.multitenant.tests/stashbox.aspnetcore.multitenant.tests.csproj -f ${{ matrix.framework }} -c Release --no-restore
+          dotnet test test/stashbox.aspnetcore.testing.tests/stashbox.aspnetcore.testing.tests.csproj -f ${{ matrix.framework }} -c Release --no-restore
